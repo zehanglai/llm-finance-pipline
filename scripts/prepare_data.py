@@ -1,4 +1,6 @@
 import re
+import json
+import random
 
 def clean_text(text:str) -> str:
     """清洗文本：去除多余空白、特殊字符、HTML 标签"""
