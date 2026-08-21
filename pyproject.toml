@@ -7,7 +7,11 @@ authors = [
     { name = "laizehang", email = "zehanglai@126.com" }
 ]
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "torch==2.5.1",
+    "torchaudio>=2.5.1",
+    "torchvision>=0.20.1",
+]
 
 [project.scripts]
 llm-finance-pipline = "llm_finance_pipline:main"
@@ -15,3 +19,14 @@ llm-finance-pipline = "llm_finance_pipline:main"
 [build-system]
 requires = ["uv_build>=0.12.5,<0.13.0"]
 build-backend = "uv_build"
+
+# pytorch-cu124索引
+[[tool.uv.index]]
+name = "pytorch-cu124"
+url = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu124" }]
+torchvision = [{ index = "pytorch-cu124" }]
+torchaudio = [{ index = "pytorch-cu124" }]
